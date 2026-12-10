@@ -9,7 +9,7 @@ from Crypto.Cipher import AES
 from Crypto.Util.Padding import pad
 
 # ═══════════════ TELEGRAM BOT & ADMIN CONFIG ═══════════════
-BOT_TOKEN = os.getenv("BOT_TOKEN", "9247580123:AAHu8KwPwERnQq9SvVFd42-6bUxNwCWrkhQ")  # Paste token from @BotFather
+BOT_TOKEN = os.getenv("BOT_TOKEN", "8924576471:AAH4k-loKGQAcspsaaGbIQ5RvbczQ4Dlp-A")  # Paste token from @BotFather
 
 # Main Super Owners (Can never be removed via bot commands)
 OWNER_IDS = [
