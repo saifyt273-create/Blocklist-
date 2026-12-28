@@ -1,5 +1,0 @@
-pyTelegramBotAPI
-requests[socks]
-PySocks
-pycryptodome
-urllib3
