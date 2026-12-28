@@ -23,7 +23,7 @@ from Crypto.Util.Padding import pad
 from telebot import types
 
 # ═══════════════ TELEGRAM BOT & ADMIN CONFIG ═══════════════
-BOT_TOKEN = os.getenv("8924576471:AAH4k-loKGQAcspsaaGbIQ5RvbczQ4Dlp-A", "").strip()
+BOT_TOKEN = (os.getenv("BOT_TOKEN") or "8924576471:AAH4k-loKGQAcspsaaGbIQ5RvbczQ4Dlp-A").strip()
 if not BOT_TOKEN:
     raise RuntimeError("BOT_TOKEN environment variable set koro.")
 
