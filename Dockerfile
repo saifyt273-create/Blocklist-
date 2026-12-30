@@ -23,11 +23,10 @@ RUN pip install --no-cache-dir --upgrade pip \
     && pip install --no-cache-dir "httpx[socks]"
 
 RUN mkdir -p /etc/tor /var/lib/tor \
-    && printf "SocksPort 127.0.0.1:9050\nControlPort 127.0.0.1:9051\nCookieAuthentication 0\nDataDirectory /var/lib/tor\n" > /etc/tor/torrc \
+    && printf "SocksPort 127.0.0.1:9050\nControlPort 127.0.0.1:9051\nCookieAuthentication 0\nRunAsDaemon 1\nDataDirectory /var/lib/tor\n" > /etc/tor/torrc \
     && chown -R debian-tor:debian-tor /var/lib/tor /etc/tor
 
 COPY . /app
 
-RUN chmod +x /app/start.sh 2>/dev/null || true
+CMD ["sh", "-c", "tor -f /etc/tor/torrc && sleep 4 && exec python /app/bot.py"]
 
-CMD ["sh", "-c", "tor -f /etc/tor/torrc & sleep 3 && python /app/bot.py"]
