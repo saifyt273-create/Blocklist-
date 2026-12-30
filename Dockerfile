@@ -24,9 +24,9 @@ RUN pip install --no-cache-dir --upgrade pip \
 
 RUN mkdir -p /etc/tor /var/lib/tor \
     && printf "SocksPort 127.0.0.1:9050\nControlPort 127.0.0.1:9051\nCookieAuthentication 0\nRunAsDaemon 1\nDataDirectory /var/lib/tor\n" > /etc/tor/torrc \
-    && chown -R debian-tor:debian-tor /var/lib/tor /etc/tor
+    && chown -R debian-tor:debian-tor /var/lib/tor /etc/tor \
+    && chmod 700 /var/lib/tor
 
 COPY . /app
 
-CMD ["sh", "-c", "tor -f /etc/tor/torrc && sleep 4 && exec python /app/bot.py"]
-
+CMD ["sh", "-c", "tor --User debian-tor -f /etc/tor/torrc && sleep 4 && exec python /app/bot.py"]
